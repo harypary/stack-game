@@ -15,10 +15,9 @@ if (ADS_ENABLED) {
   RewardedAdEventType = m.RewardedAdEventType;
   TestIds = m.TestIds;
 }
-// 本番リワード広告ユニットID（AdMobコンソールで発行したIDに要変更）
-const AD_REWARDED = ADS_ENABLED
-  ? 'ca-app-pub-8388601065600220/XXXXXXXXXX'
-  : 'ca-app-pub-3940256099942544/1712485313'; // テスト用（ADS_ENABLED=false時は未使用）
+// リワード広告ユニットID
+const AD_STAMINA   = ADS_ENABLED ? 'ca-app-pub-8388601065600220/2987730455' : 'ca-app-pub-3940256099942544/1712485313';
+const AD_COIN_BOOST = ADS_ENABLED ? 'ca-app-pub-8388601065600220/5573172404' : 'ca-app-pub-3940256099942544/1712485313';
 
 const { width: SW, height: SH } = Dimensions.get('window');
 const BLOCK_H   = 28;
@@ -672,11 +671,11 @@ function useCoins() {
   return { coins, addCoins };
 }
 
-function useRewardedAd(onEarned) {
+function useRewardedAd(onEarned, adUnitId) {
   const ref = useRef(null);
   useEffect(() => {
     if (!ADS_ENABLED) return;
-    const ad = RewardedAd.createForAdRequest(AD_REWARDED, { requestNonPersonalizedAdsOnly: true });
+    const ad = RewardedAd.createForAdRequest(adUnitId, { requestNonPersonalizedAdsOnly: true });
     ref.current = ad;
     const u1 = ad.addAdEventListener(RewardedAdEventType.EARNED_REWARD, () => onEarned());
     const u2 = ad.addAdEventListener('closed', () => ad.load());
@@ -936,7 +935,7 @@ function TitleScreen({ onPlay, bestScore, stamina, ttR, onRecoverFull, coins, cu
   const skin   = SKINS.find(s=>s.id===currentSkinId) ?? SKINS[0];
   const pulse  = useRef(new Animated.Value(1)).current;
   const btnS   = useRef(new Animated.Value(1)).current;
-  const { show: showStaminaAd } = useRewardedAd(onRecoverFull);
+  const { show: showStaminaAd } = useRewardedAd(onRecoverFull, AD_STAMINA);
 
   useEffect(() => {
     Animated.loop(Animated.sequence([
@@ -1045,7 +1044,7 @@ function GameOverOverlay({ score, bonusCoins, skin, stamina, onRetry, onHome }) 
   const anim = useRef(new Animated.Value(0)).current;
   const { show: showCoinAd } = useRewardedAd(() => {
     if (!boosted) { setEarnCoins(Math.floor(baseCoins*1.5)); setBoosted(true); }
-  });
+  }, AD_COIN_BOOST);
 
   useEffect(()=>{
     Animated.spring(anim,{toValue:1,useNativeDriver:true,tension:60,friction:8}).start();
