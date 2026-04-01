@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "カラフルSTACK",
+    "slug": "stack-game",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.yourname.stackgame",
+      "infoPlist": {
+        "GADApplicationIdentifier": "ca-app-pub-8388601065600220~9272744269",
+        "SKAdNetworkItems": [
+          { "SKAdNetworkIdentifier": "cstr6suwn9.skadnetwork" }
+        ],
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.yourname.stackgame",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "plugins": [
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-8388601065600220~3841647128",
+          "iosAppId": "ca-app-pub-8388601065600220~9272744269"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "62fff1d1-a6e9-4a5d-acb0-617393d2a963"
+      }
+    }
+  }
+}
